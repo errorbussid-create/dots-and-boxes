@@ -51,6 +51,9 @@ process's memory. `GET /healthz` is the health check.
 
 ### Render
 
+One click: [Deploy to Render](https://render.com/deploy?repo=https://github.com/errorbussid-create/dots-and-boxes)
+(uses `render.yaml`: free plan, Singapore region). Or set it up by hand:
+
 1. Push this folder to a Git repository.
 2. In Render, choose **New > Web Service** and select the repository.
 3. Runtime: Node. Build command: `npm ci`. Start command: `npm start`. Health check path: `/healthz`.

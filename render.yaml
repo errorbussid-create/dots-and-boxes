@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: dots-and-boxes
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
