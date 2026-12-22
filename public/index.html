@@ -22,6 +22,12 @@
         <label><input type="radio" name="size" value="4" checked><span>4×4</span></label>
         <label><input type="radio" name="size" value="5"><span>5×5</span></label>
         <label><input type="radio" name="size" value="6"><span>6×6</span></label>
+        <label><input type="radio" name="size" value="custom"><span>Custom</span></label>
+        <div id="custom" hidden>
+          <label for="custom-size">Boxes per side (2 to 10)</label>
+          <input id="custom-size" type="number" min="2" max="10" step="1" value="8" inputmode="numeric">
+          <p id="custom-total" aria-live="polite"></p>
+        </div>
       </fieldset>
 
       <form id="online-form" class="card">

@@ -85,13 +85,14 @@ button.link {
 }
 :focus-visible { outline: 3px solid var(--p1); outline-offset: 2px; }
 
-.sizes { display: flex; justify-content: center; gap: 8px; margin: 0 0 14px; padding: 0; border: 0; }
+.sizes { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 0 14px; padding: 0; border: 0; }
 .sizes legend { width: 100%; margin-bottom: 6px; text-align: center; font-size: 0.875rem; color: var(--muted); }
-.sizes input { position: absolute; opacity: 0; }
+.sizes input[type="radio"] { position: absolute; opacity: 0; }
 .sizes span {
   display: block;
-  min-width: 58px;
-  padding: 9px 0;
+  min-width: 52px;
+  padding-inline: 8px;
+  padding-block: 9px;
   text-align: center;
   background: var(--surface);
   border: 1px solid var(--rule);
@@ -101,6 +102,9 @@ button.link {
 .sizes input:checked + span { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .sizes input:focus-visible + span { outline: 3px solid var(--p1); outline-offset: 2px; }
 
+#custom { width: min(100%, 220px); text-align: center; }
+#custom input { text-align: center; }
+#custom p { margin: 4px 0 0; font-size: 0.875rem; color: var(--muted); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 #home:not(.invited) .invite-note { display: none; }
 .invited .invite-note { display: block; margin: 0; }

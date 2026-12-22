@@ -1,4 +1,4 @@
-import { createGame, applyMove, DEFAULT_SIZE } from './game.js';
+import { createGame, applyMove, isValidSize, DEFAULT_SIZE } from './game.js';
 import { createBoard } from './board.js';
 
 const $ = (id) => document.getElementById(id);
@@ -180,8 +180,26 @@ function startLocal() {
   render();
 }
 
+const picked = () => document.querySelector('input[name="size"]:checked')?.value;
 const chosenSize = () =>
-  Number(document.querySelector('input[name="size"]:checked')?.value) || DEFAULT_SIZE;
+  Number(picked() === 'custom' ? $('custom-size').value : picked()) || DEFAULT_SIZE;
+
+function updateCustom() {
+  const custom = picked() === 'custom';
+  const n = Number($('custom-size').value);
+  $('custom').hidden = !custom;
+  $('custom-total').textContent = isValidSize(n)
+    ? `${n}×${n} = ${n * n} boxes`
+    : 'Enter a whole number from 2 to 10.';
+}
+
+/** Blocks starting a new game with a bad custom size. */
+function sizeOk() {
+  if (picked() !== 'custom' || isValidSize(Number($('custom-size').value))) return true;
+  updateCustom();
+  $('custom-size').focus();
+  return false;
+}
 
 /* ---------- moves ---------- */
 
@@ -307,9 +325,12 @@ function toast(text) {
 
 $('online-form').addEventListener('submit', (e) => {
   e.preventDefault();
-  startOnline(new URLSearchParams(location.search).get('room')?.toUpperCase() || null);
+  const code = new URLSearchParams(location.search).get('room')?.toUpperCase() || null;
+  if (code || sizeOk()) startOnline(code); // joiners use the room's size
 });
-$('local-form').addEventListener('submit', (e) => { e.preventDefault(); startLocal(); });
+$('local-form').addEventListener('submit', (e) => { e.preventDefault(); if (sizeOk()) startLocal(); });
+document.querySelectorAll('input[name="size"]').forEach((i) => i.addEventListener('change', updateCustom));
+$('custom-size').addEventListener('input', updateCustom);
 $('new-room').addEventListener('click', () => fail(''));
 $('leave').addEventListener('click', () => fail(''));
 $('rematch').addEventListener('click', onRematch);
@@ -327,6 +348,8 @@ $('share').hidden = !navigator.share;
 $('share').addEventListener('click', () => {
   navigator.share({ title: 'Dots and Boxes', url: $('invite-link').value }).catch(() => {});
 });
+
+updateCustom(); // the browser may restore the last choice
 
 // A refresh goes straight back into this tab's seat. A reopened invite link
 // shows the join screen; the server then restores the old seat if it is free.

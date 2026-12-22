@@ -1,8 +1,11 @@
 // Pure game rules. The server imports this file as the authority for online
 // games, and the browser imports the same file for local two-player games.
 
-export const SIZES = [3, 4, 5, 6]; // boxes per side
+export const MIN_SIZE = 2; // boxes per side
+export const MAX_SIZE = 10; // larger boards are too fiddly to tap on a phone
 export const DEFAULT_SIZE = 4;
+export const isValidSize = (size) =>
+  Number.isInteger(size) && size >= MIN_SIZE && size <= MAX_SIZE;
 
 /**
  * Horizontal lines: h[row][col], row 0..size, col 0..size-1
@@ -10,7 +13,7 @@ export const DEFAULT_SIZE = 4;
  * Each entry is null (not drawn) or the index (0 or 1) of the player who drew it.
  */
 export function createGame(size = DEFAULT_SIZE, firstPlayer = 0) {
-  if (!SIZES.includes(size)) throw new RangeError('Unsupported board size');
+  if (!isValidSize(size)) throw new RangeError('Unsupported board size');
   if (firstPlayer !== 0 && firstPlayer !== 1) throw new RangeError('Bad first player');
   const grid = (rows, cols) =>
     Array.from({ length: rows }, () => Array(cols).fill(null));

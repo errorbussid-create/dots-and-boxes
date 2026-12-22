@@ -27,6 +27,8 @@ from that address too, so the invite link doesn't say `localhost`.
 
 ## How to play
 
+Pick a 3×3 to 6×6 board, or **Custom** for any size from 2×2 to 10×10 boxes.
+
 Players take turns drawing a line between two neighbouring dots. Drawing the fourth side of a box
 claims it and grants another turn. When every box is claimed, the higher score wins. A rematch needs
 both players to accept, and the other player moves first.

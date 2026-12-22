@@ -1,6 +1,6 @@
 // In-memory rooms. Knows nothing about sockets beyond `send` and `close`.
 import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
-import { createGame, applyMove, SIZES, DEFAULT_SIZE } from '../public/game.js';
+import { createGame, applyMove, isValidSize, DEFAULT_SIZE } from '../public/game.js';
 
 // No 0/O/1/I/L so codes are easy to read aloud.
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -49,7 +49,7 @@ export class RoomStore {
       code = Array.from({ length: CODE_LENGTH }, () => ALPHABET[randomInt(ALPHABET.length)]).join('');
     } while (this.rooms.has(code));
 
-    const boardSize = SIZES.includes(size) ? size : DEFAULT_SIZE;
+    const boardSize = isValidSize(size) ? size : DEFAULT_SIZE;
     const room = {
       code,
       seats: [null, null],

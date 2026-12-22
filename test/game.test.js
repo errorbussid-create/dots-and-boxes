@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createGame, applyMove, SIZES } from '../public/game.js';
+import { createGame, applyMove, MIN_SIZE, MAX_SIZE } from '../public/game.js';
 
 const line = (o, r, c) => ({ o, r, c });
 
@@ -38,7 +38,7 @@ test('illegal moves are rejected without changing anything', () => {
 });
 
 test('every size plays to completion', () => {
-  for (const size of SIZES) {
+  for (let size = MIN_SIZE; size <= MAX_SIZE; size++) {
     const g = createGame(size);
     for (const o of ['h', 'v']) {
       g[o].forEach((row, r) => row.forEach((_, c) => applyMove(g, g.turn, line(o, r, c))));
@@ -48,4 +48,8 @@ test('every size plays to completion', () => {
     assert.notEqual(g.winner, null);
     assert.equal(applyMove(g, g.turn, line('h', 0, 0)).ok, false);
   }
+});
+
+test('sizes outside the allowed range are refused', () => {
+  for (const size of [1, 11, 4.5, '5', NaN]) assert.throws(() => createGame(size), RangeError);
 });
