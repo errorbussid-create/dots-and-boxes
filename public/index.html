@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dots and Boxes</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3 3h10v10H3z' fill='%23ffd8cc' stroke='%23c2442d' stroke-width='2'/></svg>">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <main>
+    <h1>Dots <span>&amp;</span> Boxes</h1>
+
+    <section id="home" hidden>
+      <p class="lead">Draw a line. Close a box. Go again.</p>
+      <p id="home-error" class="error" role="alert" hidden></p>
+
+      <fieldset class="sizes">
+        <legend>Board size</legend>
+        <label><input type="radio" name="size" value="3"><span>3×3</span></label>
+        <label><input type="radio" name="size" value="4" checked><span>4×4</span></label>
+        <label><input type="radio" name="size" value="5"><span>5×5</span></label>
+        <label><input type="radio" name="size" value="6"><span>6×6</span></label>
+      </fieldset>
+
+      <form id="online-form" class="card">
+        <h2>Play online</h2>
+        <p class="invite-note">You're invited to room <strong id="invite-code"></strong>.</p>
+        <label for="name">Your name</label>
+        <input id="name" maxlength="20" autocomplete="nickname" placeholder="Your name">
+        <button id="primary" class="primary">Create online room</button>
+        <button id="new-room" type="button" class="link invite-note">Start a different game</button>
+      </form>
+
+      <form id="local-form" class="card">
+        <h2>Two players, one device</h2>
+        <div class="pair">
+          <div><label for="local-1">Player 1</label><input id="local-1" maxlength="20" placeholder="Player 1"></div>
+          <div><label for="local-2">Player 2</label><input id="local-2" maxlength="20" placeholder="Player 2"></div>
+        </div>
+        <button>Play locally</button>
+      </form>
+    </section>
+
+    <section id="game" hidden>
+      <div id="invite" class="card" hidden>
+        <label for="invite-link">Send this link to your opponent</label>
+        <div class="row">
+          <input id="invite-link" readonly>
+          <button id="copy" type="button" class="primary">Copy</button>
+          <button id="share" type="button">Share</button>
+        </div>
+      </div>
+
+      <p id="status" role="status" aria-live="polite"></p>
+
+      <div id="play">
+        <div class="players">
+          <div id="player-0" class="player p0">
+            <div class="who"><span class="name"></span> <span class="you">(you)</span></div>
+            <div class="conn"></div>
+            <div class="score">0</div>
+          </div>
+          <div id="player-1" class="player p1">
+            <div class="who"><span class="name"></span> <span class="you">(you)</span></div>
+            <div class="conn"></div>
+            <div class="score">0</div>
+          </div>
+        </div>
+
+        <div id="result" class="card" hidden>
+          <h2 id="result-title"></h2>
+          <p id="result-score"></p>
+          <p id="rematch-note"></p>
+          <button id="rematch" type="button" class="primary">Rematch</button>
+        </div>
+
+        <svg id="board" role="group" aria-label="Game board"></svg>
+      </div>
+
+      <button id="leave" type="button" class="link">Leave game</button>
+    </section>
+  </main>
+  <div id="toast" role="alert"></div>
+</body>
+</html>

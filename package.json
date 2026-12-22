@@ -1,0 +1,19 @@
+{
+  "name": "dots-and-boxes",
+  "version": "1.0.0",
+  "description": "Two-player online Dots and Boxes",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
